@@ -3,8 +3,11 @@ import { useStore } from "zustand";
 import { useTabHostId } from "@/components/epic-canvas/hooks/use-tab-host-id";
 import { useEpicCanvasStore } from "@/stores/epics/canvas/store";
 import { useSetupTerminalRegistrationStore } from "@/stores/chats/setup-terminal-registration-store";
+import {
+  setupTerminalCwd,
+  setupTerminalTitle,
+} from "@/lib/setup-terminal-tab-descriptor";
 import type { ChatSessionStoreHandle } from "@/stores/chats/chat-session-store";
-import type { WorktreeBindingEntry } from "@traycer/protocol/host";
 
 /**
  * Registers each worktree SETUP terminal as a real (background) canvas tab the
@@ -82,22 +85,4 @@ export function useSetupTerminalTabRegisterDriver(options: {
     openTileInBackgroundTab,
     registerSetupTerminalOnce,
   ]);
-}
-
-function setupTerminalCwd(entry: WorktreeBindingEntry): string {
-  if (entry.mode === "worktree" && entry.worktreePath !== null) {
-    return entry.worktreePath;
-  }
-  return entry.workspacePath;
-}
-
-function setupTerminalTitle(entry: WorktreeBindingEntry): string {
-  return `Setup: ${labelForWorkspace(entry.workspacePath)} ${entry.branch}`;
-}
-
-function labelForWorkspace(workspacePath: string): string {
-  const trimmed = workspacePath.replace(/[\\/]+$/u, "");
-  const segments = trimmed.split(/[\\/]/u);
-  const last = segments.at(-1);
-  return last !== undefined && last.length > 0 ? last : workspacePath;
 }
