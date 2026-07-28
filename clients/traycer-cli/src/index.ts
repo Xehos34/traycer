@@ -1717,6 +1717,38 @@ function registerAgentCommands(program: Command): void {
       .option(
         "--response-id <id>",
         "Close an open thread - one reply answers every message received on it",
+      )
+      .option(
+        "--ensure-tui-running",
+        "Start the target Claude TUI if it is absent or exited; requires --tui-model, --tui-agent-mode, and --tui-profile",
+      )
+      .option(
+        "--via-tui",
+        "After --ensure-tui-running, paste and submit directly in the Claude terminal instead of agent.sendMessage; exit 0 proves Host input acceptance, not model execution or reply",
+      )
+      .option(
+        "--tui-model <model>",
+        "Explicit Claude TUI model required with --ensure-tui-running",
+      )
+      .option(
+        "--tui-reasoning-effort <effort>",
+        "Optional reasoning effort for a recovered Claude TUI",
+      )
+      .option(
+        "--tui-agent-mode <regular|epic>",
+        "Explicit Claude TUI agent mode required with --ensure-tui-running",
+      )
+      .option(
+        "--tui-profile <ambient|id>",
+        "Explicit ambient or managed Claude profile required with --ensure-tui-running",
+      )
+      .option(
+        "--tui-harness-session-id <id>",
+        "Explicit upstream Claude session to resume; omit to let the Host resolve the stored session by target agent id",
+      )
+      .option(
+        "--tui-terminal-agent-args <args>",
+        "Optional extra terminal-agent arguments for a recovered TUI; omission uses provider Settings defaults and may not preserve a per-agent override",
       ),
     (opts) =>
       buildAgentSendCommand({
@@ -1728,6 +1760,25 @@ function registerAgentCommands(program: Command): void {
         expectReply: opts.expectReply === true,
         responseId:
           typeof opts.responseId === "string" ? opts.responseId : null,
+        ensureTuiRunning: opts.ensureTuiRunning === true,
+        viaTui: opts.viaTui === true,
+        tuiModel: typeof opts.tuiModel === "string" ? opts.tuiModel : null,
+        tuiReasoningEffort:
+          typeof opts.tuiReasoningEffort === "string"
+            ? opts.tuiReasoningEffort
+            : null,
+        tuiAgentMode:
+          typeof opts.tuiAgentMode === "string" ? opts.tuiAgentMode : null,
+        tuiProfile:
+          typeof opts.tuiProfile === "string" ? opts.tuiProfile : null,
+        tuiTerminalAgentArgs:
+          typeof opts.tuiTerminalAgentArgs === "string"
+            ? opts.tuiTerminalAgentArgs
+            : null,
+        tuiHarnessSessionId:
+          typeof opts.tuiHarnessSessionId === "string"
+            ? opts.tuiHarnessSessionId
+            : null,
       }),
   );
 

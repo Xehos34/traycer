@@ -22,6 +22,10 @@ export const CLI_ERROR_CODES = {
   AGENT_NOT_FOUND: "E_AGENT_NOT_FOUND",
   // The caller's own agent lives on another host; the message names it.
   AGENT_NOT_LOCAL: "E_AGENT_NOT_LOCAL",
+  // A terminal write may have reached the interactive agent, so retrying can
+  // duplicate or execute input twice. Callers must surface this for manual
+  // reconciliation rather than treating it as a transient Host outage.
+  TUI_INPUT_AMBIGUOUS: "E_TUI_INPUT_AMBIGUOUS",
   // A claim held by another of the caller's own agents - role-specific copy,
   // NOT the generic epic-access denial (whose "check Task access" guidance
   // would mislead here).
